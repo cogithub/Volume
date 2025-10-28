@@ -1,0 +1,4 @@
+arlosocando@carloss-MacBook-Pro docker % docker run -it \
+  -v /Users/carlosocando/Documentos/programacion/docker/mi_volumen:/data \
+  --name contenedor_volumen \
+  ubuntu:latest

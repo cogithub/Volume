@@ -1,0 +1,27 @@
+# Imagen base de Ubuntu
+FROM ubuntu:22.04
+
+# Mantenedor
+LABEL maintainer="carlos.ocando@example.com"
+
+# Evitar preguntas interactivas al instalar
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Actualizar repositorios e instalar utilidades básicas
+RUN apt-get update && apt-get install -y \
+    curl \
+    wget \
+    git \
+    vim \
+    net-tools \
+    iputils-ping \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Directorio de trabajo
+WORKDIR /app
+
+# Copiar archivos locales al contenedor (si los hay)
+COPY . /app
+
+# Comando por defecto al iniciar el contenedor
+CMD ["/bin/bash"]
